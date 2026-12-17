@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=2.0" />
+    <title>TDS Properties| Find Your Place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-mark">TDS</span> PROPERTIES<span>hub</span>
+        </a>
+        <nav>
+            <a href="#properties">Explore</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn-light" id="loginBtn">Log in</button>
+            <button class="btn btn-dark" id="listPropertyBtn">List a property</button>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow">A better way to find your place</p>
+                <h1>Find land for your<br><em>next big move.</em></h1>
+                <p class="hero-copy">Explore plots and properties in Meerut. Compare options, save your favourites and connect with our team.</p>
+                <a class="hero-link" href="#properties">Explore properties <span>↗</span></a>
+            </div>
+            <div class="search-panel">
+                <div class="search-field">
+                    <label for="locationFilter">Location</label>
+                    <select id="locationFilter">
+            <option value="">All locations</option>
+            <option>Meerut</option><option>Modipuram</option><option>Ganga Nagar</option><option>Delhi Road</option><option>Shastri Nagar</option>
+          </select>
+                </div>
+                <div class="search-field">
+                    <label for="typeFilter">Property type</label>
+                    <select id="typeFilter">
+            <option value="">All types</option><option>Residential Plot</option><option>Commercial Plot</option><option>House</option>
+          </select>
+                </div>
+                <div class="search-field">
+                    <label for="budgetFilter">Maximum budget</label>
+                    <select id="budgetFilter">
+            <option value="">Any budget</option><option value="2000000">Up to ₹20 lakh</option><option value="4000000">Up to ₹40 lakh</option><option value="6000000">Up to ₹60 lakh</option><option value="10000000">Up to ₹1 crore</option>
+          </select>
+                </div>
+                <button class="btn btn-gold search-btn" id="searchBtn">Search properties <span>→</span></button>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div><strong>Curated listings</strong><span>Options selected with care</span></div>
+            <div><strong>Local insights</strong><span>Explore Meerut neighbourhoods</span></div>
+            <div><strong>Personal assistance</strong><span>Talk to our property team</span></div>
+        </section>
+
+        <section class="section properties-section" id="properties">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow dark-eyebrow">Explore opportunities</p>
+                    <h2>Featured properties</h2>
+                    <p class="muted">Find a space that fits your plans and your budget.</p>
+                </div>
+                <div class="property-tools"><span id="resultCount">6 properties</span><select id="sortFilter" aria-label="Sort properties"><option value="featured">Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+            </div>
+            <div class="property-grid" id="propertyGrid"></div>
+            <p class="empty-state hidden" id="emptyState">No properties match those filters. Try changing your search.</p>
+        </section>
+
+        <section class="why-section" id="how-it-works">
+            <div>
+                <p class="eyebrow">Your search, simplified</p>
+                <h2>Property decisions<br>start with clarity.</h2>
+            </div>
+            <div class="why-steps">
+                <article><span>01</span>
+                    <h3>Choose your location</h3>
+                    <p>Start with the city or neighbourhood where you want to invest or build.</p>
+                </article>
+                <article><span>02</span>
+                    <h3>Compare your options</h3>
+                    <p>Review property type, plot size, asking price and available details.</p>
+                </article>
+                <article><span>03</span>
+                    <h3>Connect with us</h3>
+                    <p>Send an enquiry and our team can help arrange the next conversation or site visit.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-section" id="contact">
+            <div>
+                <p class="eyebrow">Let's find the right property</p>
+                <h2>Have a location in mind?</h2>
+                <p>Tell us what you're looking for and we'll help you take the next step.</p>
+            </div>
+            <a class="btn btn-gold" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20am%20looking%20for%20a%20property." target="_blank" rel="noopener">Talk to our team ↗</a>
+        </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">E</span> estate<span>hub</span></a>
+        <p>© 2026 EstateHub. Property information is subject to verification.</p>
+    </footer>
+
+    <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+            <p class="eyebrow dark-eyebrow">Welcome to EstateHub</p>
+            <h2 id="modalTitle">Your property journey starts here.</h2>
+            <p class="muted">This is a front-end demo. Real account creation will be connected to a secure backend later.</p>
+            <form id="demoLoginForm">
+                <label for="userName">Your name</label><input id="userName" required placeholder="Enter your name">
+                <label for="userEmail">Email address</label><input id="userEmail" type="email" required placeholder="you@example.com">
+                <button class="btn btn-dark full-btn" type="submit">Continue</button>
+            </form>
+            <p class="form-note" id="loginMessage"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
